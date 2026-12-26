@@ -1062,7 +1062,7 @@ bool Altera::sectors_mask_start_end_addr(const Altera::max10_mem_t *mem,
 static uint32_t agilex_toggle_length = 16;
 
 bool Altera::agilex_poll_status(uint64_t *expected, uint64_t *mask,
-	uint32_t check_len, int max_poll)
+	uint32_t check_len, int max_poll, bool reject_mismatch)
 {
 	const uint8_t isc_sr[2] = AGILEX_ISC_SR;
 	_jtag->shiftIR((unsigned char *)isc_sr, NULL, IRLENGTH);
@@ -1089,6 +1089,11 @@ bool Altera::agilex_poll_status(uint64_t *expected, uint64_t *mask,
 			// It's silly but mask must be applied to expected
 			// too...
 			match = ((res & msk) == (msk & exp));
+			/* Only the initial exchange and SYNC skip stale replies. */
+			if (!match && reject_mismatch && (res & 1)) {
+				fprintf(stderr, "Agilex configuration request rejected: 0x%09" PRIx64 "\n", res);
+				return false;
+			}
 		}
 		if (!match)
 			return false;
@@ -1163,7 +1168,7 @@ bool Altera::agilex_isc_init()
 
 	uint64_t stp2_exp = 0x000000003;
 	uint64_t stp2_mask = 0x3FDFFFFFD;
-	if (!agilex_poll_status(&stp2_exp, &stp2_mask, 1, 300)) {
+	if (!agilex_poll_status(&stp2_exp, &stp2_mask, 1, 300, true)) {
 		printError("Error during ISC configure mode");
 		return false;
 	}

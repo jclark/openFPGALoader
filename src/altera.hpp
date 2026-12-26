@@ -101,7 +101,7 @@ class Altera: public Device, FlashInterface {
 		/*     agilex specific    */
 		/**************************/
 		bool agilex_poll_status(uint64_t *expected, uint64_t *mask, uint32_t check_len,
-			int max_poll=50);
+			int max_poll=50, bool reject_mismatch = false);
 		bool agilex_send_instruction(const uint8_t *cmd, const uint64_t *tx,
 			uint64_t *rx, uint32_t length);
 		bool agilex_isc_init();
