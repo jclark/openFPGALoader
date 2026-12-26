@@ -299,7 +299,7 @@ int FtdiJtagMPSSE::writeTDI(const uint8_t *tdi, uint8_t *tdo, uint32_t len, bool
 		nb_byte -= xfer_len;
 	}
 
-	unsigned char last_bit = (tdi) ? *tx_ptr : 0;
+	unsigned char last_bit = (tdi && nb_bit) ? *tx_ptr : 0;
 	// never double write when nb_bit == 0
 	bool double_write = (nb_bit != 0) ? true : false;
 
