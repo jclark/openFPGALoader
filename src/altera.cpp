@@ -249,10 +249,8 @@ void Altera::program(unsigned int offset, bool unprotect_flash)
 
 	/* Specific case for Agilex */
 	if (_fpga_family == AGILEX3_FAMILY || _fpga_family == AGILEX5_FAMILY) {
-		if (_mode != Device::MEM_MODE) {
-			printError("Altera: Error Write to flash for Agilex not supported");
-			return;
-		}
+		if (_mode != Device::MEM_MODE)
+			throw std::runtime_error("Writing to flash is not supported for Agilex");
 		agilex_program();
 		return;
 	}
