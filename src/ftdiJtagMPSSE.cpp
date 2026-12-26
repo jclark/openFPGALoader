@@ -37,7 +37,7 @@ FtdiJtagMPSSE::FtdiJtagMPSSE(const cable_t &cable,
 			_write_mode(MPSSE_WRITE_NEG),  // always write on neg edge
 			_read_mode(0),
 			_invert_read_edge(invert_read_edge),  // false: pos, true: neg
-			_tdo_pos(0)
+			_msb_first(false), _tdo_pos(0)
 {
 	init_internal(cable.config);
 }
